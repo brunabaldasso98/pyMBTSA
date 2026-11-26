@@ -30,6 +30,12 @@ dependencies = [
     "tqdm>=4.65",
 ]
 
+[project.urls]
+Homepage = "https://github.com/brunabaldasso98/pyMBTSA"
+Documentation = "https://brunabaldasso98.github.io/pyMBTSA/"
+Repository = "https://github.com/brunabaldasso98/pyMBTSA"
+Issues = "https://github.com/brunabaldasso98/pyMBTSA/issues"
+
 [project.optional-dependencies]
 cuda = ["jax[cuda12]>=0.9"]
 plots = ["matplotlib>=3.8"]
