@@ -1,0 +1,24 @@
+case_suffix: _smoke
+case_overrides:
+  numerics.N: 20
+  numerics.n_cycles: 2
+  numerics.virial_table.n_T: 101
+
+measurement:
+  timing_reps: 0
+
+zone:
+  integrator: {solver: [Tsit5, Kvaerno5], max_steps: 20000}
+  mesh: {N_min: 10, levels: 3, N_max: 80, beta: [2.0]}
+  tolerance:
+    rtol: [1.0e-6, 1.0e-7]
+    atol: [1.0e-6, 1.0e-7]
+    steady_rtol: [1.0e-9, 1.0e-10]
+
+cycle:
+  coarsening: [1, 2, 4]
+
+sensitivity_max: 1
+
+reference:
+  must_converge: false

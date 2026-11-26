@@ -1,0 +1,48 @@
+name: "zeolite 13X (Mondino 2019)"
+supplier: "CWT (Germany)"
+
+particle:
+  source: "Mondino (2022), NTNU thesis, Tab. 5.3 (p. 47). The table prints cp = 880 kJ/kg K: a typo, the consistent value is 880 J/(kg·K). Tortuosity and conductivity not published"
+  shape: sphere
+  dp_m: 7.0e-4
+  rho_particle_kg_m3: 924.0
+  cp_J_kgK: 880.0
+  eps_particle: 0.34
+  sphericity: 1.0
+
+isotherms:
+  virial:
+    source: "Mondino (2022), NTNU thesis, Tab. 5.4 (p. 47); checked against Tab. 3 of Mondino et al. (2019), IJGGC 85, which gives K_H∞ in mol/(kg·kPa), 1/100 of the values in bar. Truncated at the 2nd term"
+    model: virial
+    mixing: mean
+    fit_range_C: [10.0, 180.0]
+    fit_range_kPa: [0.0, 105.0]
+    parameters:
+      CO2:
+        KH_inf_mol_kg_bar: 1.61935e-5
+        minus_dH_J_mol: 44783.8
+        A0_kg_mol: 0.4220
+        A1_K_kg_mol: 7.8371
+        B0_kg2_mol2: -0.0485
+        B1_K_kg2_mol2: 34.8669
+      N2:
+        KH_inf_mol_kg_bar: 5.48207e-5
+        minus_dH_J_mol: 22659.1
+        A0_kg_mol: -13.037
+        A1_K_kg_mol: 3889.5
+        B0_kg2_mol2: 24.9613
+        B1_K_kg2_mol2: -7213.8
+
+heat_of_adsorption:
+  model: zero_coverage
+
+kinetics:
+  source: "Mondino et al. (2019), IJGGC 85, Tab. B8 (appendix; not in the body of the thesis). Values of Dc0/rc², without the factor 15"
+  model: arrhenius
+  parameters:
+    CO2:
+      Dc0_rc2_1_s: 25.0
+      Ea_J_mol: 15000.0
+    N2:
+      Dc0_rc2_1_s: 10.0
+      Ea_J_mol: 12000.0

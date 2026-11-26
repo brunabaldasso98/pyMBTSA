@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use pyMBTSA, please cite it as below."
+title: "pyMBTSA: model of CO2 capture by moving bed temperature swing adsorption"
+authors:
+  - family-names: Baldasso
+    given-names: Bruna
+  - family-names: Soares
+    given-names: Cíntia
+  - family-names: Padoin
+    given-names: Natan
+  - name-particle: de
+    family-names: Aquino
+    given-names: Thiago Fernandes
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/brunabaldasso98/pyMBTSA"
+url: "https://brunabaldasso98.github.io/pyMBTSA/"
+date-released: "2026-11-25"

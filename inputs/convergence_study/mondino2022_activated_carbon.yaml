@@ -1,0 +1,35 @@
+case_folder: case_mondino_2022
+
+zone:
+  mesh: {N_min: 25, levels: 5, N_max: 800, beta: []}
+  scheme: [{scheme: vf, limiter: vanleer}]
+
+measurement:
+  device: gpu
+  gpu: auto
+
+sensitivity:
+  - name: packing_advected_heat_capacity
+    keys: [equipment.adsorption.packing.advected_heat_capacity_J_m3K]
+    values: [0.0, 2.17e+5]
+  - name: packing_fraction
+    keys: [equipment.adsorption.packing.fraction]
+    factors: [0.8, 1.2]
+  - name: graetz_length
+    keys: [equipment.tube.graetz_length_m]
+    factors: [0.5, 2.0]
+  - name: water_path_length
+    keys: [equipment.preheating.exchanger.path_length_over_height,
+           equipment.desorption.exchanger.path_length_over_height,
+           equipment.precooling.exchanger.path_length_over_height,
+           equipment.cooling.exchanger.path_length_over_height]
+    factors: [0.5, 2.0]
+  - name: pressure_near_atmospheric
+    keys: [preheating.pressure_kPa, precooling.pressure_kPa, cooling.pressure_kPa]
+    values: [100.0, 103.0]
+  - name: kinetics_CO2
+    keys: [material.kinetics.parameters.CO2.Dc0_rc2_1_s]
+    factors: [0.5, 2.0]
+  - name: kinetics_N2
+    keys: [material.kinetics.parameters.N2.Dc0_rc2_1_s]
+    factors: [0.5, 2.0]

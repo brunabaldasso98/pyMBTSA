@@ -1,0 +1,69 @@
+name: "Blücher activated carbon"
+supplier: "Blücher (Germany)"
+
+particle:
+  shape: sphere
+  dp_m: 7.0e-4
+  rho_particle_kg_m3: 904.0
+  rho_bulk_kg_m3: 452.0
+  cp_J_kgK: 880.0
+  eps_particle: 0.50
+  sphericity: 1.0
+  thermal_conductivity_W_mK: null
+  tortuosity: 2.0
+  pore_radius_m: 1.89e-8
+
+isotherms:
+  virial:
+    source: "Mondino et al. (2022), Int. J. Greenh. Gas Control 118, 103685, Tab. 5 and Eqs. 12-14, A.6"
+    model: virial
+    mixing: mean
+    fit_range_C: [30.0, 150.0]
+    fit_range_kPa: [0.0, 105.0]
+    parameters:
+      CO2:
+        KH_inf_mol_kg_kPa: 2.6969e-7
+        minus_dH_J_mol: 30006.0
+        A0_kg_mol: -4.3235
+        A1_K_kg_mol: 1474.0
+        B0_kg2_mol2: 1.4239
+        B1_K_kg2_mol2: -465.20
+      N2:
+        KH_inf_mol_kg_kPa: 5.5486e-7
+        minus_dH_J_mol: 21934.0
+        A0_kg_mol: -22.982
+        A1_K_kg_mol: 7121.1
+        B0_kg2_mol2: 51.644
+        B1_K_kg2_mol2: -15756.0
+
+heat_of_adsorption:
+  model: zero_coverage
+
+kinetics:
+  model: arrhenius
+  source: "Arrhenius fit of Tab. 7 of Shen et al. (2010), Chem. Eng. J. 160, 398; the same values are published in Shen et al. (2012), Ind. Eng. Chem. Res. 51, 5011, Tab. 2. Values of Dc0/rc², without the factor 15"
+  fit_range_C: [30.0, 150.0]
+  parameters:
+    CO2:
+      Dc0_rc2_1_s: 13.003
+      Ea_J_mol: 18053.0
+    N2:
+      Dc0_rc2_1_s: 9.491
+      Ea_J_mol: 12392.0
+  alternatives:
+    lopes2009:
+      source: "Lopes et al. (2009), Sep. Sci. Technol. 44, 1045, Tab. 6 (CO2 only; N2 keeps the default set)"
+      parameters:
+        CO2:
+          Dc0_rc2_1_s: 17.5
+          Ea_J_mol: 15800.0
+  original_data:
+    source: "Shen et al. (2010), Chem. Eng. J. 160, 398, Tab. 7"
+    T_K: [303.0, 333.0, 363.0, 393.0, 423.0]
+    CO2_Dc_rc2_1_s: [1.058e-2, 1.885e-2, 3.007e-2, 5.060e-2, 8.271e-2]
+    N2_Dc_rc2_1_s: [7.185e-2, 1.026e-1, 1.573e-1, 2.111e-1, 2.867e-1]
+
+checks:
+  q_CO2_pure_11kPa_30C_mol_kg: 0.366
+  CO2_N2_selectivity_feed: 11.0
+  working_capacity_mol_kg: 0.36

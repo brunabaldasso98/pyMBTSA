@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyMBTSA"
+version = "0.1.0"
+description = "Model of CO2 capture by moving bed temperature swing adsorption (MBTSA), in JAX/Diffrax"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Bruna Baldasso" }]
+keywords = ["MBTSA", "adsorption", "carbon-capture", "moving-bed", "JAX", "Diffrax"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Intended Audience :: Science/Research",
+]
+
+dependencies = [
+    "jax>=0.9",
+    "diffrax>=0.7",
+    "lineax>=0.0.8",
+    "optimistix>=0.0.10",
+    "numpy>=1.26,<3",
+    "pandas>=2.0",
+    "scipy>=1.12",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+cuda = ["jax[cuda12]>=0.9"]
+plots = ["matplotlib>=3.8"]
+clearml = ["clearml>=1.14"]
+docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.26", "black"]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+package-dir = { "pyMBTSA" = "." }
+packages = ["pyMBTSA", "pyMBTSA.correlations", "pyMBTSA.dimensionless",
+            "pyMBTSA.models", "pyMBTSA.numerics", "pyMBTSA.properties", "pyMBTSA.equipment",
+            "pyMBTSA.transfer", "pyMBTSA.utils", "pyMBTSA.plots",
+            "pyMBTSA.cycle", "pyMBTSA.analysis", "pyMBTSA.tracking",
+            "pyMBTSA.convergence_study"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.setuptools.package-data]
+pyMBTSA = ["materials/*.yaml", "equipment/*.yaml"]

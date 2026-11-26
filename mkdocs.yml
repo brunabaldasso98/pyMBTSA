@@ -1,0 +1,129 @@
+site_name: pyMBTSA
+site_description: Model of CO2 capture by moving bed temperature swing adsorption (MBTSA), in JAX/Diffrax
+site_author: Bruna Baldasso
+copyright: "pyMBTSA, by Bruna Baldasso (MIT License). Logo by Ricardo Vogl."
+site_url: https://brunabaldasso98.github.io/pyMBTSA/
+repo_url: https://github.com/brunabaldasso98/pyMBTSA
+repo_name: pyMBTSA
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.tabbed: {alternate_style: true}
+  - pymdownx.snippets: {base_path: ["."], check_paths: true}
+  - pymdownx.superfences
+  - pymdownx.highlight: {anchor_linenums: true}
+  - pymdownx.inlinehilite
+  - pymdownx.arithmatex: {generic: true}
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+plugins:
+  - search
+  - privacy
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [..]
+          options:
+            docstring_style: google
+            docstring_options:
+              returns_named_value: false
+              returns_multiple_items: false
+            docstring_section_style: list
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: true
+            show_root_members_full_path: true
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            separate_signature: true
+            show_signature_annotations: true
+            line_length: 60
+            heading_level: 3
+            members_order: source
+            filters: ["!^_"]
+            merge_init_into_class: true
+
+exclude_docs: |
+  gen_api.py
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started/installation.md
+      - How an MBTSA cycle works: getting-started/mbtsa-cycle.md
+      - First simulation: getting-started/first-simulation.md
+      - Debugging and common errors: getting-started/troubleshooting.md
+  - Manual:
+      - Overview: manual/index.md
+      - Model equations: manual/model-equations.md
+      - Connecting the zones: manual/zones-and-coupling.md
+      - Cyclic steady state: manual/cyclic-steady-state.md
+      - Numerical method: manual/numerical-method.md
+      - Convergence study: manual/verification.md
+      - Results: manual/results.md
+  - Library:
+      - Materials: library/materials.md
+      - Equipment: library/equipment.md
+      - Correlations: library/correlations.md
+      - Plots and animations: library/plots.md
+  - Examples:
+      - Overview: examples/index.md
+      - A single zone: examples/single-zone.md
+      - The full cycle: examples/full-cycle.md
+      - Mesh study: examples/mesh-study.md
+      - CPU and GPU: examples/cpu-gpu.md
+      - Following a run in ClearML: examples/clearml.md
+  - API reference:
+      - Overview: reference/api/index.md
+      - Pipeline: reference/api/pipeline.md
+      - Reading a case: reference/api/case.md
+      - Export: reference/api/export.md
+      - Plots: reference/api/plots.md
+      - Mesh convergence: reference/api/mesh-convergence.md
+      - Tracking: reference/api/tracking.md
+      - Metrics: reference/api/metrics.md
+      - Correlations: reference/api/correlations.md
+  - Reference:
+      - Input file: reference/input-file.md
+      - Code organization: reference/code-organization.md
+      - Citing: reference/citing.md

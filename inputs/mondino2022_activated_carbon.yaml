@@ -1,0 +1,276 @@
+case:
+  name: "mondino2022_activated_carbon"
+  source: "Mondino et al. (2022), Int. J. Greenh. Gas Control 118, 103685"
+  isotherm: virial
+  zones: [adsorption, preheating, desorption, precooling, cooling]
+  regime: steady_state
+
+solid:
+  flow_kg_s: 650.0
+  initial:
+    T_C: 18.0
+    q_CO2_mol_kg: 0.0593
+    q_N2_mol_kg: 0.3977
+
+adsorption:
+  solid_in_isolated: {T_C: 18.0, q_CO2_mol_kg: 0.0593, q_N2_mol_kg: 0.3977}
+  pressure_kPa: 101.5
+  gas:
+    inlet: feed
+    outlet: atmosphere
+    inlet_isolated: {velocity_m_s: 0.4056, y_CO2: 0.122, T_C: 30.9}
+  fluid: none
+  side_wall_U: adiabatic
+
+preheating:
+  solid_in_isolated: {T_C: 26.7, q_CO2_mol_kg: 0.421, q_N2_mol_kg: 0.264}
+  pressure_kPa: 101.3
+  gas:
+    outlet: recycle
+    bottom: moves_with_solid
+  fluid:
+    name: water
+    circuit: recovery
+    flow_kg_s: 160.6
+    T_in_guess_C: 143.4
+
+desorption:
+  solid_in_isolated: {T_C: 112.0, q_CO2_mol_kg: 0.351, q_N2_mol_kg: 0.0071}
+  pressure_kPa: 90.0
+  gas:
+    outlet: product
+    top: moves_with_solid
+    top_isolated: {y_CO2: 0.917, T_C: 113.8}
+  fluid:
+    name: water
+    circuit: heating
+    flow_kg_s: 267.6
+    T_in_C: 186.8
+
+precooling:
+  solid_in_isolated: {T_C: 183.5, q_CO2_mol_kg: 0.0692, q_N2_mol_kg: 0.001}
+  pressure_kPa: 101.3
+  gas:
+    inlet: cooling
+    outlet: recycle
+    inlet_guess: {flow_mol_s: 70.2, y_CO2: 0.108, T_C: 88.5}
+  fluid:
+    name: water
+    circuit: recovery
+    flow_kg_s: 160.6
+    T_in_guess_C: 62.57
+
+cooling:
+  solid_in_isolated: {T_C: 91.9, q_CO2_mol_kg: 0.0665, q_N2_mol_kg: 0.0935}
+  pressure_kPa: 101.3
+  gas:
+    inlet: purge
+    outlet: precooling
+    purge: {flow_mol_s: 255.0, T_C: 18.0, from: adsorption, y_CO2_guess: 0.0106}
+  fluid:
+    name: water
+    circuit: cooling
+    flow_kg_s: 267.6
+    T_in_C: 10.0
+
+feed:
+  flow_kg_s: 55.9
+  T_C: 30.0
+  P_kPa: 101.5
+  y_CO2: 0.11
+
+recycle:
+  enabled: true
+  to: feed
+
+model:
+  ldf: arrhenius
+  h_gas_particle: wakao
+  axial_dispersion: wakao
+  dispersion_form: mole_fraction
+  thermal_dispersion: wakao
+  reynolds: gas
+  feed_inlet: danckwerts
+  wall: gas_only
+  pressure: fixed
+  h_sorbent_tube:
+    correlation: mondino_eq11
+    a: 0.808
+    b: 0.445
+    k_g_W_mK: 0.10
+  water_film:
+    mode: correlation
+
+numerics:
+  N: {adsorption: 200, preheating: 200, desorption: 200, precooling: 200, cooling: 200}
+  scheme: vf
+  limiter: vanleer
+  mesh: uniform
+  solver: Kvaerno5
+  rtol: 1.0e-6
+  atol: 1.0e-6
+  atol_per_block: true
+  dt0: 1.0e-7
+  max_steps: 5000000
+  initial_condition: equilibrium
+  initial_bed_T_C: 30.0
+  initial_gas_y_CO2:
+    preheating: 0.12
+    desorption: 0.97
+  virial_table: {T_min_C: 10.0, T_max_C: 220.0, n_T: 801}
+  t_final_over_t_res: 300.0
+  steady_rtol: 1.0e-9
+  steady_atol: 1.0e-11
+  n_cycles: 40
+  tear:
+    water_K: 0.1
+    solid_T_K: 0.1
+    solid_q_mol_kg: 1.0e-4
+    gas_mol_s: 0.1
+    gas_y: 1.0e-4
+    gas_T_K: 0.1
+
+targets:
+  cycle:
+    CO2_purity_pct: 97.2
+    CO2_capture_pct: 90.8
+    CO2_captured_kg_s: 8.26
+    productivity_kgCO2_t_h: 181.0
+    thermal_duty_MJ_kgCO2: 5.7
+  adsorption:
+    q_CO2_bottom_mol_kg: 0.42
+    q_N2_bottom_mol_kg: 0.26
+    T_rise_C: 9.0
+    T_solid_in_C: 18.0
+  preheating:
+    heat_duty_MW: 54.2
+    T_water_out_C: 62.9
+    T_solid_out_C: 111.0
+    q_CO2_out_mol_kg: 0.351
+    q_N2_out_mol_kg: 0.0073
+    y_CO2_bottom: 0.917
+  desorption:
+    heat_duty_MW: 47.0
+    T_solid_out_C: 183.5
+    y_CO2_max: 0.972
+    y_CO2_bottom: 0.972
+    q_CO2_out_mol_kg: 0.0692
+    q_N2_out_mol_kg: 0.0010
+    T_water_out_C: 144.95
+  precooling:
+    heat_duty_MW: 54.2
+    T_water_out_C: 143.07
+    T_solid_out_C: 91.75
+    q_CO2_out_mol_kg: 0.0669
+    q_N2_out_mol_kg: 0.0938
+    y_CO2_top: 0.770
+  cooling:
+    heat_duty_MW: 45.8
+    T_solid_out_C: 18.0
+    T_water_out_C: 51.0
+    q_CO2_out_mol_kg: 0.060
+    q_N2_out_mol_kg: 0.39
+    y_CO2_top: 0.10
+
+material:
+  name: Blücher activated carbon
+  supplier: Blücher (Germany)
+  particle: {shape: sphere, dp_m: 0.0007, rho_particle_kg_m3: 904.0, cp_J_kgK: 880.0, eps_particle: 0.5, sphericity: 1.0,
+    thermal_conductivity_W_mK: null, tortuosity: 2.0, pore_radius_m: 1.89e-08}
+  isotherms:
+    virial:
+      source: Mondino et al. (2022), Int. J. Greenh. Gas Control 118, 103685, Tab. 5 and Eqs. 12-14, A.6
+      model: virial
+      mixing: mean
+      fit_range_C: [30.0, 150.0]
+      fit_range_kPa: [0.0, 105.0]
+      parameters:
+        CO2: {KH_inf_mol_kg_kPa: 2.6969e-07, minus_dH_J_mol: 30006.0, A0_kg_mol: -4.3235, A1_K_kg_mol: 1474.0, B0_kg2_mol2: 1.4239,
+          B1_K_kg2_mol2: -465.2}
+        N2: {KH_inf_mol_kg_kPa: 5.5486e-07, minus_dH_J_mol: 21934.0, A0_kg_mol: -22.982, A1_K_kg_mol: 7121.1, B0_kg2_mol2: 51.644,
+          B1_K_kg2_mol2: -15756.0}
+  heat_of_adsorption: {model: zero_coverage}
+  kinetics:
+    model: arrhenius
+    fit_range_C: [30.0, 150.0]
+    parameters:
+      CO2: {Dc0_rc2_1_s: 17.5, Ea_J_mol: 15800.0}
+      N2: {Dc0_rc2_1_s: 9.491, Ea_J_mol: 12392.0}
+    source: 'set lopes2009 of the material: CO2 of Lopes et al. (2009), N2 of Shen (2012)'
+
+equipment:
+  name: "Mondino et al. (2022) industrial MBTSA, activated carbon"
+  source: "Mondino et al. (2022), Int. J. Greenh. Gas Control 118, 103685 (Tab. 1, Tab. 6)"
+  tube:
+    outer_side_m: 8.0e-3
+    inner_diameter_m: 6.0e-3
+    wall_density_kg_m3: 4420.0
+    wall_cp_J_kgK: 526.0
+    alpha_gt_m2_m3: 229.0
+    graetz_length_m: 0.6
+
+  adsorption:
+    height_m: 0.9
+    diameter_m: 12.8
+    bed_void_fraction: 0.7
+    packing:
+      fraction: 0.055
+      density_kg_m3: 7900.0
+      cp_J_kgK: 500.0
+      conductivity_W_mK: 16.0
+      advected_heat_capacity_J_m3K: 3.0e+4
+    exchanger: none
+
+  preheating:
+    height_m: 0.4
+    diameter_m: 13.3
+    bed_void_fraction: 0.5
+    exchanger:
+      type: tubes
+      tube: tube
+      path_length_over_height: 245.0
+
+  desorption:
+    height_m: 0.8
+    diameter_m: 13.3
+    bed_void_fraction: 0.5
+    exchanger:
+      type: tubes
+      tube: tube
+      path_length_over_height: 150.0
+
+  precooling:
+    height_m: 0.4
+    diameter_m: 13.3
+    bed_void_fraction: 0.5
+    exchanger:
+      type: tubes
+      tube: tube
+      path_length_over_height: 245.0
+
+  cooling:
+    height_m: 0.6
+    diameter_m: 13.3
+    bed_void_fraction: 0.5
+    exchanger:
+      type: tubes
+      tube: tube
+      path_length_over_height: 150.0
+
+fluids:
+  water:
+    name: "liquid water"
+    source: "saturated liquid water; above 100 °C the water is taken as pressurized"
+    phase: liquid
+    valid_range_C: [10.0, 200.0]
+
+    properties:
+      T_C:      [0.01, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0,
+                 120.0, 140.0, 160.0, 180.0, 200.0]
+      rho_kg_m3: 1000.0
+      cp_J_kgK:  4200.0
+      mu_Pa_s:  [1.792e-3, 1.307e-3, 1.002e-3, 0.798e-3, 0.653e-3, 0.547e-3, 0.467e-3,
+                 0.404e-3, 0.355e-3, 0.315e-3, 0.282e-3, 0.232e-3, 0.197e-3, 0.170e-3,
+                 0.150e-3, 0.134e-3]
+      k_W_mK:   [0.561, 0.580, 0.598, 0.615, 0.631, 0.644, 0.654, 0.663, 0.670, 0.675,
+                 0.679, 0.683, 0.683, 0.680, 0.673, 0.663]
