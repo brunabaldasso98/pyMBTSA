@@ -1,0 +1,15 @@
+{
+  "title": "pyMBTSA: model of CO2 capture by moving bed temperature swing adsorption",
+  "upload_type": "software",
+  "description": "pyMBTSA is an open-source Python package built on JAX and Diffrax for the phenomenological simulation of moving bed temperature swing adsorption (MBTSA) for post-combustion CO2 capture. Each zone is described by a one-dimensional model, and the zones can be solved in isolation or coupled in the full cycle. The closures, the zone balances, and the time integrator are decoupled, and the package includes an automated numerical verification procedure. The same code runs on CPU and GPU.",
+  "creators": [
+    {"name": "Baldasso, Bruna", "affiliation": "Federal University of Santa Catarina"},
+    {"name": "Soares, Cíntia", "affiliation": "Federal University of Santa Catarina"},
+    {"name": "Padoin, Natan", "affiliation": "Federal University of Santa Catarina"},
+    {"name": "de Aquino, Thiago Fernandes", "affiliation": "Beneficent Association of the Santa Catarina Coal Industry (SATC)"},
+    {"name": "Bleyer, George", "affiliation": "Beneficent Association of the Santa Catarina Coal Industry (SATC)"}
+  ],
+  "license": "MIT",
+  "keywords": ["carbon capture", "adsorption", "MBTSA", "moving bed", "temperature swing adsorption", "JAX", "Diffrax", "Python"],
+  "access_right": "open"
+}
