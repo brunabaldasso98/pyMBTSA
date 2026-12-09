@@ -11,6 +11,8 @@ authors:
   - name-particle: de
     family-names: Aquino
     given-names: Thiago Fernandes
+  - family-names: Bleyer
+    given-names: George
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/brunabaldasso98/pyMBTSA"
