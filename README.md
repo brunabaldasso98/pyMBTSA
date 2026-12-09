@@ -12,7 +12,7 @@ height are steady, and the zones are chained through the moving solid. The integ
 is a numerical relaxation, not the operating time of the unit.
 
 Author: Bruna Baldasso. Supervision: Prof. Cíntia Soares. Co-supervision: Prof. Natan
-Padoin and Prof. Thiago Fernandes de Aquino. Logo: Ricardo Vogl. MIT License.
+Padoin, Prof. Thiago Fernandes de Aquino and George Bleyer. Logo: Ricardo Vogl. MIT License.
 
 The author thanks LabMAC, SATC and Eneva for their support.
 
