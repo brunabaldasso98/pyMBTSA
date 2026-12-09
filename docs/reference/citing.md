@@ -19,7 +19,7 @@ Work that uses pyMBTSA should cite the library. The reference below is the one i
 
 === "Text"
 
-    Baldasso, B., Soares, C., Padoin, N. and de Aquino, T. F. (2026). *pyMBTSA: model of CO₂ capture by moving bed temperature
+    Baldasso, B., Soares, C., Padoin, N., de Aquino, T. F. and Bleyer, G. (2026). *pyMBTSA: model of CO₂ capture by moving bed temperature
     swing adsorption* (Version 0.1.0) [Computer software].
     <https://github.com/brunabaldasso98/pyMBTSA>
 
