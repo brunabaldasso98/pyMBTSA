@@ -7,7 +7,7 @@ Work that uses pyMBTSA should cite the library. The reference below is the one i
 
     ```bibtex
     @software{baldasso2026pymbtsa,
-      author  = {Baldasso, Bruna and Soares, C{\'i}ntia and Padoin, Natan and de Aquino, Thiago Fernandes and Bleyer, George}},
+      author  = {Baldasso, Bruna and Soares, C{\'i}ntia and Padoin, Natan and de Aquino, Thiago Fernandes and Bleyer, George},
       title   = {{pyMBTSA}: model of {CO2} capture by moving bed temperature
                  swing adsorption},
       year    = {2026},
