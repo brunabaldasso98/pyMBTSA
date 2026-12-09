@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use pyMBTSA, please cite it as below."
-title: "pyMBTSA: model of CO2 capture by moving bed temperature swing adsorption"
+title: "pyMBTSA: an open-source Python package for simulating moving bed temperature swing adsorption"
+doi: 10.5281/zenodo.24994278
 authors:
   - family-names: Baldasso
     given-names: Bruna
